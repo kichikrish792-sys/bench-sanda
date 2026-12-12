@@ -1023,8 +1023,6 @@
         <form id="login-form" autocomplete="on" novalidate>
           <label class="block font-chalk text-sm text-emerald-100/90 mb-0.5" for="login-email">📧 Email</label>
           <input id="login-email" type="email" autocomplete="email" placeholder="you@example.com" class="w-full px-3 py-1.5 mb-2 rounded-lg bg-black/30 border border-emerald-200/30 text-emerald-50 font-bold placeholder-emerald-100/35 focus:border-amber-300 outline-none" />
-          <label class="block font-chalk text-sm text-emerald-100/90 mb-0.5" for="login-age">🎂 Your Real Age</label>
-          <input id="login-age" type="number" min="5" max="99" inputmode="numeric" placeholder="e.g. 19" class="w-full px-3 py-1.5 mb-2 rounded-lg bg-black/30 border border-emerald-200/30 text-emerald-50 font-bold placeholder-emerald-100/35 focus:border-amber-300 outline-none" />
           <label class="block font-chalk text-sm text-emerald-100/90 mb-0.5" for="login-password">🔑 Password</label>
           <div class="relative mb-1.5">
             <input id="login-password" type="password" autocomplete="current-password" placeholder="Your password" class="w-full px-3 py-1.5 pr-12 rounded-lg bg-black/30 border border-emerald-200/30 text-emerald-50 font-bold placeholder-emerald-100/35 focus:border-amber-300 outline-none" />
@@ -1044,8 +1042,13 @@
           <input id="reg-name" type="text" maxlength="14" autocomplete="nickname" placeholder="Your bench name" class="w-full px-3 py-1.5 mb-2 rounded-lg bg-black/30 border border-emerald-200/30 text-emerald-50 font-bold placeholder-emerald-100/35 focus:border-amber-300 outline-none" />
           <label class="block font-chalk text-sm text-emerald-100/90 mb-0.5" for="reg-email">📧 Email</label>
           <input id="reg-email" type="email" autocomplete="email" placeholder="you@example.com" class="w-full px-3 py-1.5 mb-2 rounded-lg bg-black/30 border border-emerald-200/30 text-emerald-50 font-bold placeholder-emerald-100/35 focus:border-amber-300 outline-none" />
-          <label class="block font-chalk text-sm text-emerald-100/90 mb-0.5" for="reg-age">🎂 Your Real Age</label>
-          <input id="reg-age" type="number" min="5" max="99" inputmode="numeric" placeholder="e.g. 19" class="w-full px-3 py-1.5 mb-2 rounded-lg bg-black/30 border border-emerald-200/30 text-emerald-50 font-bold placeholder-emerald-100/35 focus:border-amber-300 outline-none" />
+          <label class="block font-chalk text-sm text-emerald-100/90 mb-0.5" for="reg-dob-text">🎂 Date of Birth <span class="text-amber-200/90">(compulsory — for birthday gifts 🎁)</span></label>
+          <div class="relative flex gap-2 mb-1">
+            <input id="reg-dob-text" type="text" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="DD/MM/YYYY" class="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-black/30 border border-emerald-200/30 text-emerald-50 font-bold placeholder-emerald-100/35 focus:border-amber-300 outline-none" />
+            <button id="reg-dob-pick-btn" type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-amber-950 font-chalk text-sm shadow active:scale-95 transition">📅 Select</button>
+            <input id="reg-dob-picker" type="date" aria-label="Pick your date of birth" tabindex="-1" class="absolute opacity-0 pointer-events-none w-px h-px" />
+          </div>
+          <p class="text-[11px] font-bold text-emerald-100/55 mb-2">Type it (DD/MM/YYYY) or tap 📅 Select. 🔒 Only the owner sees this — never other players.</p>
           <label class="block font-chalk text-sm text-emerald-100/90 mb-0.5" for="reg-password">🔑 Password</label>
           <div class="relative mb-1.5">
             <input id="reg-password" type="password" autocomplete="new-password" placeholder="At least 6 characters" class="w-full px-3 py-1.5 pr-12 rounded-lg bg-black/30 border border-emerald-200/30 text-emerald-50 font-bold placeholder-emerald-100/35 focus:border-amber-300 outline-none" />
@@ -1210,11 +1213,15 @@
             </div>
           </div>
 
-          <!-- v1.0.14: optional DOB for owner birthday gifts (private) -->
+          <!-- v1.0.14: compulsory DOB for owner birthday gifts (private) -->
           <div class="mb-3">
-            <label class="block text-[11px] font-bold text-slate-600 mb-0.5">🎂 Date of birth <span class="font-semibold text-slate-400">(optional — for birthday gifts)</span></label>
-            <input id="profile-dob-input" type="date" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-blue-300 text-xs font-bold text-slate-800" />
-            <p class="text-[10px] font-bold text-slate-500 mt-1">🔒 Only the owner sees this, to send you a birthday gift. You can leave it blank.</p>
+            <label class="block text-[11px] font-bold text-slate-600 mb-0.5" for="profile-dob-text">🎂 Date of birth <span class="font-semibold text-slate-400">(compulsory — for birthday gifts 🎁)</span> <span id="profile-dob-age" class="text-rose-600"></span></label>
+            <div class="relative flex gap-1.5">
+              <input id="profile-dob-text" type="text" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="DD/MM/YYYY" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-white border border-blue-300 text-xs font-bold text-slate-800" />
+              <button id="profile-dob-pick-btn" type="button" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-amber-950 font-chalk text-[11px] shadow active:scale-95 transition">📅 Select</button>
+              <input id="profile-dob-picker" type="date" aria-label="Pick your date of birth" tabindex="-1" class="absolute opacity-0 pointer-events-none w-px h-px" />
+            </div>
+            <p class="text-[10px] font-bold text-slate-500 mt-1">Type it (DD/MM/YYYY) or tap 📅 Select. 🔒 Only the owner sees this, to send you a birthday gift. If you clear it, we will ask again next time you open the game.</p>
           </div>
 
           <!-- Own Class & Section + Custom Bench Motto Selector -->
@@ -2248,6 +2255,27 @@
     </div>
   </div>
 
+  <!-- v1.0.14: compulsory DOB ask — shown once before Home to any player
+       (existing / guest / Google) who has no date of birth saved yet.
+       No skip/close: a valid DOB is required to enter Home. Private:
+       only the owner list + own settings ever show it. -->
+  <div id="dob-ask-modal" class="hidden fixed inset-0 z-[85] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="notebook-card w-full max-w-sm p-5 pl-12 sm:p-6 sm:pl-14 text-center border-4 border-amber-400 shadow-2xl">
+      <div class="text-5xl mb-1">🎂</div>
+      <h2 class="font-chalk text-2xl text-[#16245c] mb-1">Enter your date of birth</h2>
+      <p class="text-sm font-bold text-slate-600 mb-3">For birthday gifts 🎁 — the owner sends a surprise gift on your birthday! This is compulsory to enter Home. 🔒 Only the owner sees it, never other players.</p>
+      <label class="block text-left text-[11px] font-bold text-slate-600 mb-0.5" for="dob-ask-text">🎂 Date of Birth</label>
+      <div class="relative flex gap-1.5 mb-1">
+        <input id="dob-ask-text" type="text" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="DD/MM/YYYY" class="flex-1 min-w-0 px-3 py-2 rounded-lg bg-white border-2 border-blue-300 text-sm font-bold text-slate-800" />
+        <button id="dob-ask-pick-btn" type="button" class="shrink-0 px-3 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-amber-950 font-chalk text-sm shadow active:scale-95 transition">📅 Select</button>
+        <input id="dob-ask-picker" type="date" aria-label="Pick your date of birth" tabindex="-1" class="absolute opacity-0 pointer-events-none w-px h-px" />
+      </div>
+      <p class="text-[11px] font-bold text-slate-500 mb-2">Type it (DD/MM/YYYY) or tap 📅 Select to pick.</p>
+      <p id="dob-ask-error" class="hidden mb-2 px-3 py-1.5 rounded-lg bg-rose-100 border border-rose-300 text-rose-700 text-xs font-bold text-left"></p>
+      <button id="dob-ask-submit" type="button" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-chalk text-base shadow active:scale-[0.98] transition">🎉 Save &amp; Enter Home</button>
+    </div>
+  </div>
+
   <div id="toast-box" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-950/95 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity duration-300"></div>
 
   <script>
@@ -2258,16 +2286,25 @@
          1. STORAGE & AUTO-SAVE STATE
          ========================================================================= */
       const STORAGE_KEY = "pen_clash_ultimate_v4";
-      // v1.0.14 optional DOB (additive profile.dob "YYYY-MM-DD" or ""):
-      // only for owner birthday gifts; never shown to other players.
+      // v1.0.14 COMPULSORY DOB (additive profile.dob "YYYY-MM-DD" or ""):
+      // replaces the old real-age field. Asked at Register, and once
+      // before Home for existing / guest / Google players without one.
+      // Only for owner birthday gifts; never shown to other players,
+      // rooms, lobby or share/ID cards. Age is always derived from DOB
+      // (stored PlayerData.age kept in sync for compatibility).
       function validDob(v) {
         if (typeof v !== "string") return "";
         const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v.trim());
         if (!m) return "";
         const y = +m[1], mo = +m[2], d = +m[3];
-        if (y < 1950 || y > new Date().getFullYear()) return "";
+        const now = new Date();
+        if (y < 1950 || y > now.getFullYear()) return "";
         const dt = new Date(Date.UTC(y, mo - 1, d));
         if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return "";
+        // Not in the future (compare against the player's local today).
+        if (y > now.getFullYear() ||
+            (y === now.getFullYear() && (mo > now.getMonth() + 1 ||
+             (mo === now.getMonth() + 1 && d > now.getDate())))) return "";
         return v.trim();
       }
       function formatDob(v) {
@@ -2276,6 +2313,119 @@
         const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
         return `${dob.slice(8, 10)} ${months[+dob.slice(5, 7) - 1]} ${dob.slice(0, 4)}`;
       }
+      // Age in whole years derived from DOB (null when no valid DOB).
+      function ageFromDob(v) {
+        const dob = validDob(v);
+        if (!dob) return null;
+        const now = new Date();
+        let age = now.getFullYear() - (+dob.slice(0, 4));
+        const mo = +dob.slice(5, 7), d = +dob.slice(8, 10);
+        if (now.getMonth() + 1 < mo || (now.getMonth() + 1 === mo && now.getDate() < d)) age--;
+        return Math.max(0, age);
+      }
+      // Keep the legacy stored age field derived from DOB wherever set.
+      function syncAgeFromDob() {
+        try {
+          const a = ageFromDob(PlayerData.profile && PlayerData.profile.dob);
+          if (a !== null) PlayerData.age = a;
+          return a;
+        } catch (e) { return null; }
+      }
+      // Typed entry: DD/MM/YYYY (also DD-MM-YYYY / DD.MM.YYYY / YYYY-MM-DD).
+      function parseDobText(v) {
+        if (typeof v !== "string") return "";
+        const t = v.trim();
+        let m = /^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/.exec(t);
+        if (m) return validDob(`${m[3]}-${String(+m[2]).padStart(2, "0")}-${String(+m[1]).padStart(2, "0")}`);
+        m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(t);
+        if (m) return validDob(`${m[1]}-${String(+m[2]).padStart(2, "0")}-${String(+m[3]).padStart(2, "0")}`);
+        return "";
+      }
+      function dobToText(v) {
+        const dob = validDob(v);
+        return dob ? `${dob.slice(8, 10)}/${dob.slice(5, 7)}/${dob.slice(0, 4)}` : "";
+      }
+      // Friendly, specific rejection reason ("" = valid).
+      function dobTextError(v) {
+        const t = (typeof v === "string" ? v : "").trim();
+        if (!t) return "Please enter your date of birth — it is compulsory for birthday gifts 🎂";
+        if (parseDobText(t)) return "";
+        const m = /^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/.exec(t) ||
+                  /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(t);
+        if (m) {
+          const iso = m[1].length === 4
+            ? `${m[1]}-${String(+m[2]).padStart(2, "0")}-${String(+m[3]).padStart(2, "0")}`
+            : `${m[3]}-${String(+m[2]).padStart(2, "0")}-${String(+m[1]).padStart(2, "0")}`;
+          const y = +iso.slice(0, 4);
+          if (y < 1950) return "That year looks too old — please check your date of birth 🎂";
+          const now = new Date();
+          const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+          if (iso > todayIso) return "Date of birth cannot be in the future 🎂 Please enter your real date of birth.";
+        }
+        return "Please enter a real date of birth as DD/MM/YYYY (e.g. 15/12/2005) or tap 📅 Select.";
+      }
+      // Hybrid DOB field: typed DD/MM/YYYY text (auto-slashes) AND a
+      // native date-picker behind the 📅 Select button, kept in sync.
+      // Typing is primary because Android WebView date inputs vary;
+      // the picker gives tap-to-select on mobile + desktop. Prefixes:
+      // "reg-dob", "profile-dob", "dob-ask" (ids: <p>-text/-picker/-pick-btn).
+      function readDobField(prefix) {
+        const textEl = document.getElementById(prefix + "-text");
+        const pickEl = document.getElementById(prefix + "-picker");
+        const fromText = textEl ? parseDobText(textEl.value) : "";
+        if (fromText) return fromText;
+        // Picker value only counts when the text box is empty (a typed
+        // invalid date must be rejected, not silently replaced).
+        if (textEl && textEl.value.trim()) return "";
+        return pickEl ? validDob(pickEl.value) : "";
+      }
+      function setDobField(prefix, iso) {
+        const textEl = document.getElementById(prefix + "-text");
+        const pickEl = document.getElementById(prefix + "-picker");
+        if (textEl) textEl.value = dobToText(iso);
+        if (pickEl) pickEl.value = validDob(iso);
+      }
+      function wireDobField(prefix) {
+        const textEl = document.getElementById(prefix + "-text");
+        const pickEl = document.getElementById(prefix + "-picker");
+        const btn = document.getElementById(prefix + "-pick-btn");
+        if (!textEl || textEl.dataset.dobWired === "1") return;
+        textEl.dataset.dobWired = "1";
+        if (pickEl) {
+          const now = new Date();
+          pickEl.min = "1950-01-01";
+          pickEl.max = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+          pickEl.addEventListener("change", () => {
+            const iso = validDob(pickEl.value);
+            if (iso) {
+              textEl.value = dobToText(iso);
+              textEl.dispatchEvent(new Event("change", { bubbles: true }));
+            }
+          });
+        }
+        textEl.addEventListener("input", () => {
+          // Auto-format digits as DD/MM/YYYY while typing.
+          const digits = textEl.value.replace(/\D/g, "").slice(0, 8);
+          let out = digits;
+          if (digits.length > 4) out = digits.slice(0, 2) + "/" + digits.slice(2, 4) + "/" + digits.slice(4);
+          else if (digits.length > 2) out = digits.slice(0, 2) + "/" + digits.slice(2);
+          if (textEl.value !== out) textEl.value = out;
+          const iso = parseDobText(out);
+          if (iso && pickEl) pickEl.value = iso;
+        });
+        if (btn && pickEl) btn.addEventListener("click", () => {
+          const iso = parseDobText(textEl.value);
+          if (iso) pickEl.value = iso;
+          try {
+            if (typeof pickEl.showPicker === "function") { pickEl.showPicker(); return; }
+          } catch (e) {}
+          try { pickEl.focus(); pickEl.click(); } catch (e) {}
+        });
+      }
+      function wireAllDobFields() {
+        ["reg-dob", "profile-dob", "dob-ask"].forEach(wireDobField);
+      }
+      try { wireAllDobFields(); } catch (e) {}
       function escapeHtmlText(v) {
         return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
       }
@@ -2328,7 +2478,7 @@
         benchSkins: { owned: ["classic"], equipped: "classic" },
         attendance: { lastDate: "", streak: 0, totalDays: 0 },
         homework: { week: "", ids: [], progress: {}, done: {} },
-        profile: { type: "school", detail: "", institution: "", idPhoto: "", idPhotoSetCount: 0, idPhotoSource: "", dob: "" }, // v1.0.13 ID photo + v1.0.14 optional DOB (additive)
+        profile: { type: "school", detail: "", institution: "", idPhoto: "", idPhotoSetCount: 0, idPhotoSource: "", dob: "" }, // v1.0.13 ID photo + v1.0.14 compulsory DOB (additive)
         playerIdNumber: "",
         pass35: false,
         trophyPenOwned: false,
@@ -2477,7 +2627,7 @@
                 PlayerData.profile.idPhotoSetCount = Math.max(0, Math.floor(parsed.profile.idPhotoSetCount));
               if (parsed.profile.idPhotoSource === "upload" || parsed.profile.idPhotoSource === "google")
                 PlayerData.profile.idPhotoSource = parsed.profile.idPhotoSource;
-              PlayerData.profile.dob = validDob(parsed.profile.dob); // v1.0.14 optional DOB (invalid/absent -> "")
+              PlayerData.profile.dob = validDob(parsed.profile.dob); // v1.0.14 compulsory DOB (invalid/future/absent -> "" -> asked before Home)
             }
             if (typeof parsed.playerIdNumber === "string") PlayerData.playerIdNumber = parsed.playerIdNumber;
             PlayerData.pass35 = !!parsed.pass35;
@@ -2563,11 +2713,13 @@
             if (!PlayerData.ownedThemes.includes("glass")) PlayerData.ownedThemes.unshift("glass");
             legacySaveDetected = parsed.designV3 !== true; // pre-Batch-3 save -> one-time pen migration in evaluatePenUnlocks
             PlayerData.designV3 = true;
+            syncAgeFromDob(); // v1.0.14: age always derived from DOB when present
           }
         } catch (e) {}
       }
 
       function persistProfile() {
+        syncAgeFromDob(); // v1.0.14: stored age stays derived from DOB
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
             name: PlayerData.name,
@@ -2880,7 +3032,7 @@
           `<div class="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-white/80 border border-amber-200">
              <span class="font-chalk text-indigo-800">#${r.playerNo ? padPlayerNo(r.playerNo) : "----"}</span>
              <span class="font-bold text-slate-800 truncate flex-1">${escapeHtmlText(r.name)}</span>
-             ${r.dob ? `<span class="text-[10px] font-bold bg-rose-100 text-rose-700 border border-rose-200 px-2 py-0.5 rounded-full shrink-0">🎂 ${formatDob(r.dob)}</span>` : ""}
+             ${r.dob ? `<span class="text-[10px] font-bold bg-rose-100 text-rose-700 border border-rose-200 px-2 py-0.5 rounded-full shrink-0">🎂 ${formatDob(r.dob)} · Age ${ageFromDob(r.dob)}</span>` : ""}
              ${r.testerNo ? `<span class="text-[10px] font-bold bg-emerald-500 text-white px-2 py-0.5 rounded-full shrink-0">🧪 T-${padPlayerNo(r.testerNo)}</span>` : ""}
            </div>`).join("")
           : `<p class="text-[11px] font-bold text-slate-500">${ownerTestersCache ? "No players match." : "No list loaded yet."}</p>`;
@@ -2916,7 +3068,7 @@
               email: d.email || "",
               playerNo: typeof d.playerNo === "number" ? d.playerNo : null,
               testerNo: typeof d.testerNo === "number" ? d.testerNo : null,
-              // v1.0.14 optional DOB (owner-only list): cloud progress
+              // v1.0.14 compulsory DOB (owner-only list): cloud progress
               // profile first, defensive fallbacks for other shapes.
               dob: validDob((d.progress && d.progress.profile && d.progress.profile.dob) ||
                             (d.profile && d.profile.dob) || d.dob)
@@ -3410,6 +3562,8 @@
             email: user.email || "",
             displayName: displayNameHint || PlayerData.name || ""
           };
+          // v1.0.14 compulsory DOB (private, owner list only)
+          if (validDob(PlayerData.profile && PlayerData.profile.dob)) payload.dob = PlayerData.profile.dob;
           if (!snap.exists) {
             payload.createdAt = firebase.firestore.FieldValue.serverTimestamp();
             if (!isLaunched()) {
@@ -3439,6 +3593,12 @@
                 if (typeof d.playerNo === "number") PlayerData.playerNo = d.playerNo;
                 if (typeof d.testerNo === "number") PlayerData.testerNo = d.testerNo;
                 if (d.progress && typeof d.progress === "object") cloudProgress = d.progress;
+                // v1.0.14: adopt cloud DOB if this device has none yet
+                if (!validDob(PlayerData.profile.dob)) {
+                  const cloudDob = validDob((d.progress && d.progress.profile && d.progress.profile.dob) ||
+                                            (d.profile && d.profile.dob) || d.dob);
+                  if (cloudDob) { PlayerData.profile.dob = cloudDob; syncAgeFromDob(); }
+                }
               }
               if (!PlayerData.playerNo) {
                 const pno = await ensurePlayerDoc(user, "");
@@ -3478,6 +3638,59 @@
       // here and marks the session chosen (one-time login); the intro
       // plays once per cold start (videoIntroDone), so re-login inside
       // the same app session goes straight to loading/home.
+      // ===== v1.0.14 COMPULSORY DOB GATE =====
+      // Any player reaching Home without a valid DOB (existing player,
+      // guest, Google sign-in, or DOB cleared in Settings on a previous
+      // open) is asked once, before Home, with no skip. Answering (or
+      // already having a DOB) passes the gate for this app session only:
+      // clearing DOB in Settings does not re-ask mid-session, it re-asks
+      // on the next app open. Register asks DOB in the form itself.
+      let dobGatePassedThisSession = false;
+      function maybeAskDobBeforeHome() {
+        if (dobGatePassedThisSession) return false;
+        if (validDob(PlayerData.profile && PlayerData.profile.dob)) {
+          dobGatePassedThisSession = true;
+          syncAgeFromDob();
+          return false;
+        }
+        showDobAsk();
+        return true;
+      }
+      function showDobAsk() {
+        const m = document.getElementById("dob-ask-modal");
+        if (!m) { dobGatePassedThisSession = true; return; } // never trap on missing DOM
+        wireAllDobFields();
+        const err = document.getElementById("dob-ask-error");
+        if (err) { err.textContent = ""; err.classList.add("hidden"); }
+        m.classList.remove("hidden");
+        const submit = document.getElementById("dob-ask-submit");
+        if (submit && submit.dataset.wired !== "1") {
+          submit.dataset.wired = "1";
+          submit.addEventListener("click", () => {
+            const textEl = document.getElementById("dob-ask-text");
+            const raw = textEl ? textEl.value : "";
+            const iso = readDobField("dob-ask");
+            if (!iso) {
+              const e2 = document.getElementById("dob-ask-error");
+              if (e2) { e2.textContent = dobTextError(raw); e2.classList.remove("hidden"); }
+              return;
+            }
+            PlayerData.profile.dob = iso;
+            syncAgeFromDob();
+            dobGatePassedThisSession = true;
+            persistProfile();
+            try { scheduleCloudPush(true); } catch (e) {}
+            const mm = document.getElementById("dob-ask-modal");
+            if (mm) mm.classList.add("hidden");
+            try { showToast(`🎂 Birthday saved — ${formatDob(iso)} (Age ${ageFromDob(iso)}). Owner gift on your day! 🎁`); } catch (e) {}
+            openLobbyScreen();
+          });
+          const textEl2 = document.getElementById("dob-ask-text");
+          if (textEl2) textEl2.addEventListener("keydown", ev => {
+            if (ev.key === "Enter") { ev.preventDefault(); submit.click(); }
+          });
+        }
+      }
       function enterLobby() {
         authGateResolved = true;
         markSessionChosen();
@@ -3523,6 +3736,23 @@
               const d = snap.data() || {};
               if (typeof d.playerNo === "number") PlayerData.playerNo = d.playerNo;
               if (typeof d.testerNo === "number") PlayerData.testerNo = d.testerNo;
+              // v1.0.14: adopt cloud DOB if this device has none yet
+              if (!validDob(PlayerData.profile.dob)) {
+                const cloudDob = validDob((d.progress && d.progress.profile && d.progress.profile.dob) ||
+                                          (d.profile && d.profile.dob) || d.dob);
+                if (cloudDob) { PlayerData.profile.dob = cloudDob; syncAgeFromDob(); }
+              }
+            }
+          } catch (e) {}
+          // If the compulsory DOB popup is up but cloud DOB just arrived,
+          // close it and go Home without asking again.
+          try {
+            const dm = document.getElementById("dob-ask-modal");
+            if (dm && !dm.classList.contains("hidden") && validDob(PlayerData.profile.dob)) {
+              dm.classList.add("hidden");
+              dobGatePassedThisSession = true;
+              persistProfile();
+              openLobbyScreen();
             }
           } catch (e) {}
           persistProfile();
@@ -3806,9 +4036,8 @@
           const email = (document.getElementById("login-email").value || "").trim();
           const pass = document.getElementById("login-password").value || "";
           if (!email || !pass) { setAuthError("login", "Please enter your email and password."); return; }
-          const loginAgeEl = document.getElementById("login-age");
-          const loginAge = loginAgeEl ? parseInt(loginAgeEl.value, 10) : NaN;
-          if (isFinite(loginAge) && loginAge >= 5 && loginAge <= 99) PlayerData.age = loginAge;
+          // v1.0.14: no age field on login — DOB is asked once before
+          // Home instead if this account has none saved yet.
           setAuthBusy("login", true);
           try {
             const cred = await fbAuth.signInWithEmailAndPassword(email, pass);
@@ -3829,9 +4058,9 @@
           const email = (document.getElementById("reg-email").value || "").trim();
           const pass = document.getElementById("reg-password").value || "";
           if (!email || !pass) { setAuthError("register", "Please enter an email and a password (6+ characters)."); return; }
-          const regAgeEl = document.getElementById("reg-age");
-          const regAge = regAgeEl ? parseInt(regAgeEl.value, 10) : NaN;
-          if (!isFinite(regAge) || regAge < 5 || regAge > 99) { setAuthError("register", "Please enter your real age."); return; }
+          const regDobTextEl = document.getElementById("reg-dob-text");
+          const regDob = readDobField("reg-dob");
+          if (!regDob) { setAuthError("register", dobTextError(regDobTextEl ? regDobTextEl.value : "")); return; }
           setAuthBusy("register", true);
           try {
             const cred = await fbAuth.createUserWithEmailAndPassword(email, pass);
@@ -3839,7 +4068,8 @@
             if (nameVal) PlayerData.name = nameVal.slice(0, 14);
             PlayerData.fbUid = user.uid;
             PlayerData.fbEmail = emailFromUser(user) || PlayerData.fbEmail || "";
-            PlayerData.age = regAge;
+            PlayerData.profile.dob = regDob; // v1.0.14 compulsory DOB
+            syncAgeFromDob();
             try {
               const pno = await ensurePlayerDoc(user, nameVal);
               if (pno) PlayerData.playerNo = pno;
@@ -6531,6 +6761,9 @@ const LEGACY_PENS = [
         // Batch 7: first lobby entry each app open passes through the login gate
         // (restored Firebase session -> straight in; otherwise the login screen).
         if (!authGateResolved) { startAuthGate(); return; }
+        // v1.0.14: compulsory DOB before Home (existing/guest/Google
+        // players without one; register already collected it).
+        if (maybeAskDobBeforeHome()) return;
         // Batch 11: founder-gift inbox check on lobby entry (signed-in players
         // only, throttled to one query round per 20s, fully offline-safe)
         try { checkGiftInbox(false); renderOwnerPanel(); } catch (e) {}
@@ -6573,8 +6806,9 @@ const LEGACY_PENS = [
         if (detailInp) detailInp.value = PlayerData.profile.detail || "";
         const instInp = document.getElementById("profile-institution-input");
         if (instInp) instInp.value = PlayerData.profile.institution || "";
-        const dobInp = document.getElementById("profile-dob-input"); // v1.0.14 optional DOB
-        if (dobInp) dobInp.value = validDob(PlayerData.profile.dob);
+        wireAllDobFields(); // v1.0.14 compulsory DOB (type or pick)
+        setDobField("profile-dob", PlayerData.profile.dob);
+        syncProfileDobAgeLabel();
 
         const resumeBtn = document.getElementById("resume-match-btn");
         if (PlayerData.savedMatch && PlayerData.savedMatch.active) {
@@ -13275,15 +13509,47 @@ const LEGACY_PENS = [
         PlayerData.profile.detail = e.target.value.trim().slice(0, 24);
         persistProfile();
       });
-      // v1.0.14: optional DOB — never forced; blank/invalid clears it.
-      // persistProfile() also schedules the cloud push, so the owner
-      // list can read it from the player's cloud progress.
-      document.getElementById("profile-dob-input").addEventListener("change", e => {
-        PlayerData.profile.dob = validDob(e.target.value);
-        e.target.value = PlayerData.profile.dob;
-        persistProfile();
-        showToast(PlayerData.profile.dob ? "🎂 Birthday saved — owner gift on your day!" : "🎂 Date of birth cleared.");
-      });
+      // v1.0.14: compulsory DOB editing (typed DD/MM/YYYY or 📅 picker).
+      // Clearing is allowed here, but the compulsory ask returns on the
+      // next app open before Home. Invalid/future dates are rejected
+      // and the previous DOB is restored. persistProfile() also
+      // schedules the cloud push for the owner list.
+      function syncProfileDobAgeLabel() {
+        const el = document.getElementById("profile-dob-age");
+        if (!el) return;
+        const a = ageFromDob(PlayerData.profile && PlayerData.profile.dob);
+        el.textContent = a === null ? "" : `· Age ${a}`;
+      }
+      (function wireProfileDob() {
+        wireAllDobFields();
+        const textEl = document.getElementById("profile-dob-text");
+        if (!textEl) return;
+        textEl.addEventListener("change", () => {
+          const raw = textEl.value.trim();
+          if (!raw) {
+            PlayerData.profile.dob = "";
+            PlayerData.age = 0;
+            setDobField("profile-dob", "");
+            syncProfileDobAgeLabel();
+            persistProfile();
+            showToast("🎂 Date of birth cleared — we will ask again next time you open the game.");
+            return;
+          }
+          const iso = readDobField("profile-dob");
+          if (!iso) {
+            setDobField("profile-dob", PlayerData.profile.dob);
+            showToast("⚠️ " + dobTextError(raw));
+            return;
+          }
+          PlayerData.profile.dob = iso;
+          syncAgeFromDob();
+          setDobField("profile-dob", iso);
+          syncProfileDobAgeLabel();
+          persistProfile();
+          try { scheduleCloudPush(true); } catch (e) {}
+          showToast(`🎂 Birthday saved — ${formatDob(iso)} (Age ${ageFromDob(iso)}). Owner gift on your day! 🎁`);
+        });
+      })();
       // v1.0.11 item 14: custom ID-card institution name = 1512 coins per
       // change. RVK default (blank / "RVK Schools" / "RVK University") is
       // FREE, reverting to it is FREE, Owner Mode pays 0. The custom name
