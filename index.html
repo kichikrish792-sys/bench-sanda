@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bench Sanda: Pen Legends — Official Website</title>
+<meta name="description" content="Bench Sanda: Pen Legends — the school bench pen-fight game. Flick your pen, knock your rival off the bench! Play online with friends anywhere on Android, iPhone and PC.">
+<meta name="theme-color" content="#1a1208">
+<style>
+  :root{
+    --gold:#f2c14e; --gold2:#ffe9a8; --orange:#e4572e; --green:#16a34a;
+    --ink:#fff8e7; --muted:#e8dcc3;
+    --glass:rgba(255,248,231,.10); --glass2:rgba(255,248,231,.16);
+    --stroke:rgba(255,233,168,.35);
+    --shadow:0 18px 44px rgba(0,0,0,.45);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;
+    color:var(--ink); background:#1a1208; overflow-x:hidden;
+  }
+  /* ---- friends-names bench photo backdrop ---- */
+  .bg{position:fixed;inset:0;z-index:-2;background:url('assets/bench-bg.jpg') center 18%/cover no-repeat;}
+  .bg::after{content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(20,12,4,.62) 0%,rgba(20,12,4,.78) 42%,rgba(14,8,2,.92) 100%);}
+  .glass{background:var(--glass);border:1px solid var(--stroke);border-radius:20px;
+    backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);
+    box-shadow:var(--shadow);}
+  a{color:inherit}
+  /* ---- top bar ---- */
+  nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;
+    padding:10px 18px;background:rgba(24,15,5,.55);border-bottom:1px solid var(--stroke);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);}
+  nav img{width:44px;height:44px;object-fit:cover;border-radius:12px;border:2px solid var(--gold)}
+  nav .brand{font-weight:900;letter-spacing:.5px;font-size:17px;line-height:1.1}
+  nav .brand small{display:block;font-size:11px;color:var(--gold);letter-spacing:2.5px;font-weight:800}
+  nav .links{margin-left:auto;display:flex;gap:20px;align-items:center;font-weight:700;font-size:15px}
+  nav .links a{text-decoration:none;color:var(--muted)}
+  nav .links a:hover{color:var(--gold2)}
+  nav .nav-play{background:var(--green);color:#fff!important;padding:10px 20px;border-radius:999px;
+    box-shadow:0 5px 0 #0b6e31;transition:transform .15s}
+  nav .nav-play:hover{transform:translateY(-2px)}
+  @media(max-width:760px){nav .links a:not(.nav-play){display:none}}
+  /* ---- hero ---- */
+  .hero{max-width:1180px;margin:0 auto;padding:44px 20px 30px;display:grid;
+    grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+  @media(max-width:880px){.hero{grid-template-columns:1fr;text-align:center;padding-top:30px}}
+  .hero .logo{width:min(430px,86vw);border-radius:26px;border:4px solid var(--gold);
+    box-shadow:0 24px 54px rgba(0,0,0,.6);display:block}
+  @media(max-width:880px){.hero .logo{margin:0 auto}}
+  .hero h1{font-size:clamp(34px,5.6vw,58px);font-weight:900;letter-spacing:.5px;line-height:1.05;
+    margin-top:22px;color:var(--gold2);text-shadow:3px 3px 0 #7c4a12,0 10px 28px rgba(0,0,0,.55)}
+  .hero .tag{font-size:clamp(16px,2.4vw,21px);color:var(--muted);margin-top:12px;line-height:1.55;max-width:560px}
+  @media(max-width:880px){.hero .tag{margin-left:auto;margin-right:auto}}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  @media(max-width:880px){.badges{justify-content:center}}
+  .badge{font-size:13px;font-weight:800;padding:7px 14px;border-radius:999px;
+    background:var(--glass2);border:1px solid var(--stroke);backdrop-filter:blur(8px)}
+  .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+  @media(max-width:880px){.cta{justify-content:center}}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:17px 32px;border-radius:999px;
+    font-size:19px;font-weight:900;text-decoration:none;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-3px) scale(1.02)}
+  .btn-play{background:linear-gradient(180deg,#22c55e,#15803d);color:#fff;box-shadow:0 7px 0 #0b6e31,0 16px 30px rgba(0,0,0,.4)}
+  .btn-apk{background:linear-gradient(180deg,#ffd970,#f2c14e);color:#40260a;box-shadow:0 7px 0 #b9822e,0 16px 30px rgba(0,0,0,.4)}
+  .btn small{font-size:12px;font-weight:700;opacity:.85;display:block;line-height:1.15;text-align:left}
+  .credit{margin-top:20px;font-weight:800;color:var(--gold);font-size:16px}
+  .iphone-note{margin-top:18px;padding:14px 18px;font-size:15px;line-height:1.6;color:var(--muted);max-width:560px}
+  @media(max-width:880px){.iphone-note{margin-left:auto;margin-right:auto}}
+  .iphone-note b{color:var(--gold2)}
+  /* ---- phone mockup ---- */
+  .phone-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .phone{width:min(300px,78vw);aspect-ratio:9/19.2;background:#0b0b0f;border-radius:44px;
+    padding:11px;border:3px solid rgba(255,233,168,.55);
+    box-shadow:0 34px 70px rgba(0,0,0,.65),inset 0 0 0 2px #26262e;position:relative;
+    transform:rotate(2.5deg);transition:transform .4s}
+  .phone:hover{transform:rotate(0deg) scale(1.02)}
+  .phone::before{content:'';position:absolute;top:11px;left:50%;transform:translateX(-50%);
+    width:96px;height:22px;background:#0b0b0f;border-radius:0 0 14px 14px;z-index:2}
+  .phone video{width:100%;height:100%;object-fit:cover;border-radius:34px;display:block;background:#000}
+  .phone-cap{font-weight:800;color:var(--gold2);font-size:15px;text-align:center;
+    padding:9px 18px;border-radius:999px}
+  /* ---- marquee ---- */
+  .marquee{margin:26px 0 6px;padding:13px 0;overflow:hidden;white-space:nowrap;
+    background:rgba(24,15,5,.55);border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .marquee .track{display:inline-block;animation:scroll 30s linear infinite;
+    font-weight:900;letter-spacing:1px;font-size:16px;color:var(--gold2)}
+  .marquee span{margin:0 18px}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.marquee .track{animation:none}}
+  /* ---- sections ---- */
+  section{max-width:1080px;margin:0 auto;padding:46px 20px 8px}
+  h2{font-size:clamp(26px,4vw,36px);font-weight:900;text-align:center;color:var(--gold2);
+    text-shadow:2px 2px 0 #7c4a12;margin-bottom:8px}
+  .sub{text-align:center;color:var(--muted);font-size:16px;margin-bottom:28px;line-height:1.55}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{padding:20px 12px;text-align:center}
+  .stat .n{font-size:clamp(28px,4.5vw,40px);font-weight:900;color:var(--gold)}
+  .stat .l{font-size:13.5px;font-weight:700;color:var(--muted);margin-top:4px;line-height:1.4}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  .card{padding:24px;transition:transform .2s}
+  .card:hover{transform:translateY(-4px)}
+  .card .ic{font-size:34px;line-height:1}
+  .card h3{color:var(--gold2);font-size:20px;margin:12px 0 8px}
+  .card p{font-size:15.5px;line-height:1.65;color:var(--muted)}
+  .card p b{color:var(--ink)}
+  .tiers{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .tier{font-weight:900;font-size:14px;padding:7px 14px;border-radius:999px;
+    background:rgba(242,193,78,.18);border:1px solid var(--gold);color:var(--gold2)}
+  /* ---- how to play ---- */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;counter-reset:step}
+  .step{padding:24px;position:relative}
+  .step::before{counter-increment:step;content:counter(step);position:absolute;top:-16px;left:20px;
+    width:38px;height:38px;border-radius:50%;background:var(--gold);color:#40260a;
+    font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 14px rgba(0,0,0,.4);border:2px solid #fff3d6}
+  .step h3{color:var(--gold2);font-size:18px;margin:8px 0 8px}
+  .step p{font-size:15px;line-height:1.65;color:var(--muted)}
+  .step p b{color:var(--ink)}
+  .new{display:inline-block;background:var(--orange);color:#fff;font-size:11px;font-weight:900;
+    letter-spacing:1px;padding:3px 9px;border-radius:999px;vertical-align:2px;margin-left:6px}
+  /* ---- media ---- */
+  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  .shots figure{padding:10px}
+  .shots img{width:100%;border-radius:14px;display:block}
+  .shots figcaption{text-align:center;font-weight:700;font-size:14px;color:var(--muted);padding:10px 4px 4px}
+  .gameplay{padding:12px;margin-bottom:16px}
+  .gameplay video{width:100%;border-radius:14px;display:block;background:#000}
+  /* ---- install ---- */
+  .install{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.install{grid-template-columns:1fr}}
+  .install .card ol{margin:6px 0 0 20px;line-height:1.85;font-size:15.5px;color:var(--muted)}
+  .install .card ol b{color:var(--gold2)}
+  /* ---- tester ---- */
+  .tester{padding:36px 28px;text-align:center;
+    background:linear-gradient(150deg,rgba(242,193,78,.30),rgba(228,87,46,.22));
+    border:2px solid var(--gold)}
+  .tester h2{margin-bottom:12px}
+  .tester p{font-size:17px;line-height:1.7;color:var(--ink);max-width:720px;margin:0 auto}
+  .tester .cta{justify-content:center}
+  /* ---- footer ---- */
+  footer{text-align:center;padding:52px 18px 44px;color:var(--muted);font-size:15px;line-height:1.8}
+  footer .rvk{font-weight:900;letter-spacing:2px;color:var(--gold);font-size:14px}
+  footer b{color:var(--gold2)}
+  /* ---- reveal ---- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  /* ================= 3D POLISH (CSS 3D + tiny canvas pen, no libraries) ================= */
+  html,body{overflow-x:hidden}
+  .bg{inset:-7% 0;height:114%;will-change:transform;transform:scale(1.09)}
+  .hero{position:relative;perspective:1200px}
+  .hero>div{position:relative;z-index:2}
+  .hero>.float-pens{position:absolute;z-index:1}
+  .hero .logo{will-change:transform;transform-style:preserve-3d}
+  /* floating SVG pens behind hero content */
+  .float-pens{position:absolute;inset:0;z-index:1;pointer-events:none;will-change:transform}
+  .float-pens svg{position:absolute;filter:drop-shadow(0 16px 14px rgba(0,0,0,.55));opacity:.92}
+  .fp1{width:200px;top:2%;left:36%;animation:penfloat 6s ease-in-out infinite}
+  .fp2{width:150px;bottom:4%;left:-24px;animation:penfloat 7.5s ease-in-out -2s infinite}
+  .fp3{width:170px;top:46%;right:-30px;animation:penfloat 8.5s ease-in-out -4s infinite}
+  @keyframes penfloat{
+    0%,100%{transform:rotate(var(--r,-16deg)) translateY(0)}
+    50%{transform:rotate(calc(var(--r,-16deg) + 5deg)) translateY(-16px)}}
+  @media(max-width:880px){
+    .fp1{display:none}
+    .fp2{display:none}
+    .fp3{width:120px;top:auto;bottom:38%;right:-14px}
+  }
+  /* phone: real 3D tilt (JS lerp), glare follows tilt */
+  .phone-wrap{position:relative;perspective:1100px}
+  .phone{transform:rotateY(-8deg) rotateX(4deg) rotate(1.5deg);transition:none;
+    transform-style:preserve-3d;will-change:transform;touch-action:pan-y}
+  .phone:hover{transform:rotateY(-8deg) rotateX(4deg) rotate(1.5deg)}
+  .phone::after{content:'';position:absolute;inset:0;border-radius:44px;z-index:3;pointer-events:none;
+    background:radial-gradient(420px circle at var(--gx,30%) var(--gy,18%),
+      rgba(255,255,255,.28),rgba(255,255,255,.06) 42%,transparent 65%)}
+  .phone-cap{transform:translateZ(30px)}
+  /* canvas 3D pen floating over the phone corner */
+  #pen3d{position:absolute;top:-64px;right:-38px;width:290px;height:196px;z-index:4;
+    pointer-events:none;filter:drop-shadow(0 18px 16px rgba(0,0,0,.5))}
+  @media(max-width:880px){#pen3d{width:215px;height:146px;top:-48px;right:-8px}}
+  /* CTA shine sweep (buttons stay on top, always tappable) */
+  .cta{position:relative;z-index:5}
+  .btn{position:relative;overflow:hidden}
+  .btn::after{content:'';position:absolute;top:0;bottom:0;left:-70%;width:45%;pointer-events:none;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
+    transform:skewX(-20deg);transition:left .55s ease}
+  .btn:hover::after,.btn:focus-visible::after{left:125%}
+  /* 3D cards: tilt + layered depth + glare */
+  .grid,.steps,.shots,.install,.stats{perspective:1000px}
+  .card,.step,.shots figure{position:relative;transform-style:preserve-3d;will-change:transform}
+  .card::after,.step::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    opacity:0;transition:opacity .25s;
+    background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),
+      rgba(255,240,200,.22),transparent 60%)}
+  .card:hover::after,.step:hover::after{opacity:1}
+  .card .ic{display:inline-block;transition:transform .25s}
+  .card:hover .ic{transform:translateZ(38px) scale(1.14) rotate(-4deg)}
+  .card h3,.step h3{transform:translateZ(24px)}
+  .card p,.step p,.card ol{transform:translateZ(13px)}
+  .step::before{transform:translateZ(42px)}
+  .shots img{transition:transform .3s}
+  .shots figure:hover img{transform:translateZ(18px) scale(1.015)}
+  .stat{transition:transform .25s}
+  .stat:hover{transform:translateY(-5px) rotateX(6deg)}
+  @media(prefers-reduced-motion:reduce){
+    .float-pens svg{animation:none}
+    .btn::after{display:none}
+    .card:hover .ic,.stat:hover{transform:none}
+    .phone{transform:rotate(1.5deg)}
+  }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<nav>
+  <img src="assets/logo-web.jpg" alt="Bench Sanda logo">
+  <div class="brand">BENCH SANDA<small>PEN LEGENDS</small></div>
+  <div class="links">
+    <a href="#features">Features</a>
+    <a href="#how">How to Play</a>
+    <a href="#testers">Game Testers</a>
+    <a class="nav-play" href="play/">▶ Play Now</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="float-pens" aria-hidden="true"><svg class="fp1" style="--r:-16deg" viewBox="0 0 240 36" aria-hidden="true"><polygon points="2,18 36,8 36,28" fill="#e8e2d4"/><polygon points="2,18 16,13.5 16,22.5" fill="#3a3a42"/><rect x="34" y="8" width="158" height="20" rx="9" fill="#2563eb"/><rect x="150" y="8" width="42" height="20" rx="9" fill="#1e3a8a"/><rect x="146" y="8" width="7" height="20" fill="#f2c14e"/><rect x="196" y="13" width="16" height="10" rx="5" fill="#f2c14e"/><rect x="40" y="11" width="140" height="5" rx="2.5" fill="rgba(255,255,255,.45)"/><rect x="158" y="2" width="30" height="6" rx="3" fill="#f2c14e"/><text x="52" y="23" font-family="Arial,sans-serif" font-size="12" font-weight="900" letter-spacing="1.5" fill="#ffffff">REYYNOLDS</text></svg><svg class="fp2" style="--r:14deg" viewBox="0 0 240 36" aria-hidden="true"><polygon points="2,18 36,8 36,28" fill="#e8e2d4"/><polygon points="2,18 16,13.5 16,22.5" fill="#3a3a42"/><rect x="34" y="8" width="158" height="20" rx="9" fill="#dc2626"/><rect x="150" y="8" width="42" height="20" rx="9" fill="#7f1d1d"/><rect x="146" y="8" width="7" height="20" fill="#f2c14e"/><rect x="196" y="13" width="16" height="10" rx="5" fill="#f2c14e"/><rect x="40" y="11" width="140" height="5" rx="2.5" fill="rgba(255,255,255,.45)"/><rect x="158" y="2" width="30" height="6" rx="3" fill="#f2c14e"/><text x="52" y="23" font-family="Arial,sans-serif" font-size="12" font-weight="900" letter-spacing="1.5" fill="#ffffff">CAMLYN</text></svg><svg class="fp3" style="--r:-24deg" viewBox="0 0 240 36" aria-hidden="true"><polygon points="2,18 36,8 36,28" fill="#e8e2d4"/><polygon points="2,18 16,13.5 16,22.5" fill="#3a3a42"/><rect x="34" y="8" width="158" height="20" rx="9" fill="#16a34a"/><rect x="150" y="8" width="42" height="20" rx="9" fill="#14532d"/><rect x="146" y="8" width="7" height="20" fill="#f2c14e"/><rect x="196" y="13" width="16" height="10" rx="5" fill="#f2c14e"/><rect x="40" y="11" width="140" height="5" rx="2.5" fill="rgba(255,255,255,.45)"/><rect x="158" y="2" width="30" height="6" rx="3" fill="#f2c14e"/><text x="52" y="23" font-family="Arial,sans-serif" font-size="12" font-weight="900" letter-spacing="1.5" fill="#ffffff">CELLOA</text></svg></div>
+  <div>
+    <img class="logo" id="hero-logo" src="assets/logo-web.jpg" alt="Bench Sanda: Pen Legends logo">
+    <h1>The school bench<br>pen-fight is BACK! 🖊️💥</h1>
+    <p class="tag">Flick your pen, knock your rival off the bench — the legendary classroom
+      game, now <b>online with friends anywhere</b> in the world. Android, iPhone or PC,
+      your bench is always ready.</p>
+    <div class="badges">
+      <span class="badge">🆓 Free forever</span>
+      <span class="badge">🚫 No ads</span>
+      <span class="badge">🪙 Coins only — never real money</span>
+      <span class="badge">🎂 Launching 15 December</span>
+      <span class="badge">🆕 v1.0.14 — Mystery Box cards!</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-play" href="play/">▶ Play Now<span><small>iPhone Safari &amp; PC browser</small></span></a>
+      <a class="btn btn-apk" href="bench-sanda.apk" download>📱 Download APK<span><small>Android app</small></span></a>
+    </div>
+    <p class="credit">Created by @its_your_kichi</p>
+    <div class="iphone-note glass">🍎 <b>iPhone?</b> Tap <b>▶ Play Now</b>, then in Safari tap
+      <b>Share → Add to Home Screen</b> — Bench Sanda sits on your home screen and plays like a real app!</div>
+  </div>
+  <div class="phone-wrap">
+    <canvas id="pen3d" aria-hidden="true"></canvas>
+    <div class="phone" id="hero-phone">
+      <video autoplay muted loop playsinline preload="metadata"
+             poster="assets/anime-poster.jpg" src="assets/anime-intro.mp4"
+             aria-label="Bench Sanda anime intro preview"></video>
+    </div>
+    <div class="phone-cap glass">🎬 The new anime intro — feel the pen clash!</div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="marquee-track"></div></div>
+
+<!-- ================= STATS ================= -->
+<section style="padding-top:30px">
+  <div class="stats">
+    <div class="stat glass reveal"><div class="n">45</div><div class="l">detailed pens to unlock &amp; upgrade</div></div>
+    <div class="stat glass reveal"><div class="n">6 + 👁️</div><div class="l">players per online room, plus spectators</div></div>
+    <div class="stat glass reveal"><div class="n">6</div><div class="l">school arenas — bench to Exam Hall</div></div>
+    <div class="stat glass reveal"><div class="n">15 Dec</div><div class="l">official launch — testers get in first!</div></div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section id="features">
+  <h2>🔥 What's inside</h2>
+  <p class="sub">Everything from the last bench, upgraded — rooms, bets, voice chat and 45 pens worth of pride.</p>
+  <div class="grid">
+    <div class="card glass reveal"><div class="ic">🌍</div><h3>Online Rooms</h3>
+      <p>One player taps <b>Create Room</b> and shares the code — friends anywhere in the world tap
+      <b>Join Room</b> and they're on your bench. Up to <b>6 players</b> battle while spectators watch the drama live.</p></div>
+    <div class="card glass reveal"><div class="ic">⚡</div><h3>Quick Match — Coin Bets</h3>
+      <p>No friends online? Jump into <b>Quick Match</b> and face a stranger. Pick your coin tier,
+      winner takes the pot — <b>coins only, never real money</b>.</p>
+      <div class="tiers"><span class="tier">🪙 100</span><span class="tier">🪙 200</span><span class="tier">🪙 500</span><span class="tier">🪙 1000</span></div></div>
+    <div class="card glass reveal"><div class="ic">🖊️</div><h3>45 Detailed Pens</h3>
+      <p>Reyynolds, Camlyn, Apsaraa, Nataraja and 41 more legends — earn coins, unlock pens line by line,
+      upgrade them, give custom names and <b>Metallic / Glow</b> finishes in the Pen Studio.</p></div>
+    <div class="card glass reveal"><div class="ic">🤝</div><h3>Bet Matches with Friends</h3>
+      <p>Host sets the coin bet, everyone puts in, winner takes the pot. Bragging rights included,
+      friendship tested daily. 😄</p></div>
+    <div class="card glass reveal"><div class="ic">🎙️</div><h3>Voice Chat in Rooms</h3>
+      <p>Talk, tease and celebrate live with your room while the pens fly — just like shouting
+      across the real classroom bench.</p></div>
+    <div class="card glass reveal"><div class="ic">🎁</div><h3>Mystery Box — 104 Cards<span class="new">NEW</span></h3>
+      <p>Every <b>5 wins</b> earns a Mystery Box with a collectible card — pens, notebooks, geometry,
+      teachers, even the <b>Last Bench</b> itself. Collect all <b>104 realistic cards</b> in
+      <b>My Collection</b>; every 10 cards redeems a pen or effect!</p></div>
+    <div class="card glass reveal"><div class="ic">🏆</div><h3>Daily Rewards &amp; Challenges</h3>
+      <p>Attendance bonus, daily challenges, spin wheel, homework missions, XP levels, trophies
+      and a shareable <b>Report Card</b> — come back every day, topper!</p></div>
+  </div>
+</section>
+
+<!-- ================= HOW TO PLAY ================= -->
+<section id="how">
+  <h2>🎮 How to Play</h2>
+  <p class="sub">Simple to learn, savage to master — exactly like the real bench game.</p>
+  <div class="steps">
+    <div class="step glass reveal"><h3>Aim your pen</h3>
+      <p><b>Drag / swipe</b> on your pen to set the angle and power. Watch the aim arrow — the bench edge is closer than you think!</p></div>
+    <div class="step glass reveal"><h3>Flick to attack</h3>
+      <p>Release to <b>flick</b>! Smash into rival pens and <b>knock them off the bench</b>. Last pen standing on the bench wins the round.</p></div>
+    <div class="step glass reveal"><h3>1 strike per turn<span class="new">NEW</span></h3>
+      <p>One strike, then your rival plays — even a <b>mild swipe</b> spends your turn. Make every flick count, just like the real bench!</p></div>
+    <div class="step glass reveal"><h3>Save &amp; shove<span class="new">NEW</span></h3>
+      <p>Your pen hanging at the edge? Use a flick to <b>save</b> it back to safety — or <b>shove</b> a rival who's blocking your line. Smart play wins benches!</p></div>
+  </div>
+</section>
+
+<!-- ================= MEDIA ================= -->
+<section>
+  <h2>📸 See it in action</h2>
+  <p class="sub">Real gameplay, real benches, real pen legends.</p>
+  <div class="gameplay glass reveal">
+    <video controls preload="none" poster="assets/shot-v1011-match.jpg" src="assets/gameplay.mp4"></video>
+  </div>
+  <div class="shots">
+    <figure class="glass reveal"><img loading="lazy" src="assets/shot-v1011-intro.jpg" alt="Bench Sanda anime intro"><figcaption>🎬 Anime intro — Pen Legends begins</figcaption></figure>
+    <figure class="glass reveal"><img loading="lazy" src="assets/shot-v1011-home.jpg" alt="Glass Bench home screen"><figcaption>🏠 Glass Bench home — Play, Friends, Quick Match</figcaption></figure>
+    <figure class="glass reveal"><img loading="lazy" src="assets/shot-v1011-match.jpg" alt="Full-screen match board with 3-flick HUD"><figcaption>🖊️ Full-screen bench battle — one strike per turn</figcaption></figure>
+    <figure class="glass reveal"><img loading="lazy" src="assets/shot-v1011-score.jpg" alt="Full-screen score screen"><figcaption>🏆 Full-screen score — Marks &amp; knockouts</figcaption></figure>
+    <figure class="glass reveal"><img loading="lazy" src="assets/shot-v1011-pens.jpg" alt="Pens armory and Pen Studio"><figcaption>🎒 Pens armory — 45 pens, Pen Studio</figcaption></figure>
+    <figure class="glass reveal"><img loading="lazy" src="assets/shot-v1011-idcard.jpg" alt="Player ID card"><figcaption>🪪 Your student ID card</figcaption></figure>
+  </div>
+</section>
+
+<!-- ================= INSTALL ================= -->
+<section>
+  <h2>📲 Get on the bench</h2>
+  <p class="sub">Android app, or straight in the browser on iPhone &amp; PC — same rooms, same friends, same code.</p>
+  <div class="install">
+    <div class="card glass reveal"><div class="ic">🍎</div><h3>iPhone &amp; PC — Play in browser</h3>
+      <ol>
+        <li>Tap <b>▶ Play Now</b> on this page.</li>
+        <li>iPhone: in Safari tap <b>Share</b> (the box with the arrow ⬆️).</li>
+        <li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+        <li>Open Bench Sanda from your home screen — plays like an app!</li>
+      </ol></div>
+    <div class="card glass reveal"><div class="ic">🤖</div><h3>Android — Download the APK</h3>
+      <ol>
+        <li>Tap <b>📱 Download APK</b> on this page.</li>
+        <li>Open the file and install (allow <b>"Install unknown apps"</b> if asked — it's our own game, safe).</li>
+        <li>Watch the anime intro, <b>login with Google</b>, get your <b>Player Number</b>.</li>
+        <li>Create a room, share the code, start the sanda!</li>
+      </ol></div>
+  </div>
+</section>
+
+<!-- ================= TESTERS ================= -->
+<section id="testers">
+  <div class="tester glass reveal">
+    <h2>🧪 Game Testers Wanted!</h2>
+    <p>Bench Sanda is in <b>testing</b> right now. Everyone who joins before the official launch on
+    <b>15 December</b> becomes a <b>Game Tester</b> with their own <b>Tester ID</b> — and testers keep the
+    <b>first Player Numbers forever</b>. Play, break things, tell us what to fix — your name goes on the bench! ✏️</p>
+    <div class="cta">
+      <a class="btn btn-play" href="play/">▶ Play Now — become a Tester</a>
+      <a class="btn btn-apk" href="bench-sanda.apk" download>📱 Download Android APK</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="rvk">RVK SCHOOLS • RVK UNIVERSITY</p>
+  <p><b>Bench Sanda: Pen Legends</b> • Created by <b>@its_your_kichi</b></p>
+  <p>Free forever • No ads • Coins only, never real money</p>
+  <p>Made with ❤️ for every backbencher. ✏️</p>
+</footer>
+
+<script>
+  // Marquee content (duplicated for a seamless loop)
+  var items = ['🖊️ REYYNOLDS','💥 PEN CLASH','🖊️ CAMLYN','🏫 LAST BENCH LEGENDS','🖊️ APSARAA',
+    '🌍 PLAY WITH FRIENDS ANYWHERE','🖊️ NATARAJA','⚡ QUICK MATCH','🖊️ CELLOA','🎙️ VOICE CHAT',
+    '🖊️ PILOTA','🏆 DAILY REWARDS','🖊️ PARKERA','🎂 LAUNCHING 15 DECEMBER'];
+  var html = items.map(function(t){return '<span>'+t+'</span>✦';}).join('');
+  document.getElementById('marquee-track').innerHTML = html + html;
+
+  // Reveal on scroll (sweep also catches anchor jumps / fast scrolls)
+  function sweep(){
+    document.querySelectorAll('.reveal:not(.in)').forEach(function(el){
+      if(el.getBoundingClientRect().top < window.innerHeight * 0.94) el.classList.add('in');
+    });
+  }
+  window.addEventListener('scroll', sweep, {passive:true});
+  window.addEventListener('resize', sweep);
+  sweep();
+
+  // Pause the hero preview when scrolled away (saves battery/data)
+  var pv = document.querySelector('.phone video');
+  new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ pv.play().catch(function(){}); } else { pv.pause(); } });
+  },{threshold:.15}).observe(pv);
+
+  /* ================= 3D POLISH ================= */
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hero = document.querySelector('.hero'),
+      phone = document.getElementById('hero-phone'),
+      logo = document.getElementById('hero-logo'),
+      pensEl = document.querySelector('.float-pens'),
+      bgEl = document.querySelector('.bg');
+
+  /* ---- hero tilt: mouse (PC) / touch-drag + device tilt (phone) / idle float ---- */
+  var tRX = 4, tRY = -8, cRX = 4, cRY = -8, mX = 0, mY = 0, lastInput = 0, heroVisible = true, lastFrame = 0;
+  function setTarget(nx, ny){ /* nx,ny in -1..1 */
+    tRY = nx * 15; tRX = -ny * 11; mX = nx; mY = ny; lastInput = performance.now();
+  }
+  if(!reduceMotion){
+    hero.addEventListener('mousemove', function(e){ /* mouse/trackpad only */
+      var r = hero.getBoundingClientRect();
+      setTarget(((e.clientX - r.left) / r.width) * 2 - 1,
+                ((e.clientY - r.top) / r.height) * 2 - 1);
+    }, {passive:true});
+    /* touch-drag tilt on the phone (vertical scroll still works: touch-action:pan-y) */
+    phone.addEventListener('pointermove', function(e){
+      if(e.pointerType === 'mouse') return;
+      var r = phone.getBoundingClientRect();
+      setTarget(Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1)),
+                Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1)));
+    }, {passive:true});
+    /* device-orientation only where no permission prompt is needed (never nag) */
+    if(window.DeviceOrientationEvent &&
+       typeof DeviceOrientationEvent.requestPermission !== 'function'){
+      window.addEventListener('deviceorientation', function(e){
+        if(e.gamma === null) return;
+        setTarget(Math.max(-1, Math.min(1, e.gamma / 28)),
+                  Math.max(-1, Math.min(1, (e.beta - 42) / 28)));
+      }, {passive:true});
+    }
+    new IntersectionObserver(function(es){
+      es.forEach(function(e){ heroVisible = e.isIntersecting; });
+    },{threshold:.02}).observe(hero);
+
+    (function tiltLoop(now){
+      requestAnimationFrame(tiltLoop);
+      if(!heroVisible) return;
+      if(now - lastInput > 2600){ /* gentle idle float */
+        tRY = Math.sin(now / 1600) * 9 - 2;
+        tRX = Math.cos(now / 2100) * 5 + 2;
+        mX = tRY / 15; mY = -tRX / 11;
+      }
+      var k = 1 - Math.exp(-Math.min(now - lastFrame, 100) / 130); lastFrame = now;
+      cRX += (tRX - cRX) * k; cRY += (tRY - cRY) * k;
+      phone.style.transform =
+        'rotateY(' + cRY.toFixed(2) + 'deg) rotateX(' + cRX.toFixed(2) + 'deg) rotate(1.5deg)';
+      phone.style.setProperty('--gx', (50 + cRY * 2.4) + '%');
+      phone.style.setProperty('--gy', (28 - cRX * 2.4) + '%');
+      logo.style.transform =
+        'rotateY(' + (cRY * 0.32).toFixed(2) + 'deg) rotateX(' + (cRX * 0.32).toFixed(2) + 'deg)';
+      var par = Math.min(window.scrollY * 0.05, 46);
+      pensEl.style.transform =
+        'translate3d(' + (-mX * 16).toFixed(1) + 'px,' + (-par - mY * 10).toFixed(1) + 'px,0)';
+    })(performance.now());
+  }
+
+  /* ---- parallax bench-photo backdrop (transform + rAF, passive) ---- */
+  if(!reduceMotion){
+    var parTick = false;
+    function parallax(){
+      parTick = false;
+      var y = Math.min(window.scrollY * 0.07, 64);
+      bgEl.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0) scale(1.09)';
+    }
+    window.addEventListener('scroll', function(){
+      if(!parTick){ parTick = true; requestAnimationFrame(parallax); }
+    }, {passive:true});
+    parallax();
+  }
+
+  /* ---- 3D tilt + glare on feature / step / screenshot cards (mouse only) ---- */
+  if(!reduceMotion){
+    document.querySelectorAll('.card, .step, .shots figure').forEach(function(el){
+      el.addEventListener('mousemove', function(e){
+        var r = el.getBoundingClientRect(),
+            nx = ((e.clientX - r.left) / r.width) * 2 - 1,
+            ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+        el.style.transition = 'transform .12s ease-out';
+        el.style.transform = 'perspective(900px) rotateY(' + (nx * 7).toFixed(2) +
+          'deg) rotateX(' + (-ny * 7).toFixed(2) + 'deg) translateY(-4px)';
+        el.style.setProperty('--mx', ((nx + 1) * 50) + '%');
+        el.style.setProperty('--my', ((ny + 1) * 50) + '%');
+      }, {passive:true});
+      el.addEventListener('mouseleave', function(){
+        el.style.transition = 'transform .45s ease';
+        el.style.transform = '';
+      });
+    });
+  }
+
+  /* ---- lightweight canvas 3D pen (hexagonal prism model, ~30fps, no WebGL) ---- */
+  (function(){
+    var cv = document.getElementById('pen3d');
+    if(!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d');
+    if(!ctx){ cv.style.display = 'none'; return; }
+    var W = 0, H = 0;
+    function size(){
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5), r = cv.getBoundingClientRect();
+      W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    size(); window.addEventListener('resize', size);
+    /* pen along +X: [x0,x1,r0,r1,colour] tip -> body -> gold band -> cap -> button */
+    var SEG = [
+      [-1.55,-1.28,0.012,0.085,'#33333c'], [-1.28,-1.02,0.085,0.155,'#e8e2d4'],
+      [-1.02, 0.42,0.155,0.165,'#2563eb'], [ 0.42, 0.54,0.175,0.175,'#f2c14e'],
+      [ 0.54, 1.30,0.175,0.165,'#dc2626'], [ 1.30, 1.46,0.110,0.110,'#f2c14e']];
+    var SIDES = 6;
+    function shade(hex, f){
+      var n = parseInt(hex.slice(1), 16);
+      return 'rgb(' + Math.min(255, ((n >> 16) & 255) * f | 0) + ',' +
+                      Math.min(255, ((n >> 8) & 255) * f | 0) + ',' +
+                      Math.min(255, (n & 255) * f | 0) + ')';
+    }
+    function draw(t){
+      ctx.clearRect(0, 0, W, H);
+      var spin = t * 0.0009, wob = Math.sin(t * 0.0011) * 0.22,
+          bob = Math.sin(t * 0.0016) * H * 0.045,
+          cs = Math.cos(spin), sn = Math.sin(spin),
+          tiltZ = -0.52 + Math.sin(t * 0.0007) * 0.10,
+          cz = Math.cos(tiltZ), sz = Math.sin(tiltZ),
+          scale = Math.min(W, H * 1.9) * 0.30, cx = W / 2, cy = H / 2 + bob;
+      /* soft shadow */
+      ctx.beginPath();
+      ctx.ellipse(cx, H * 0.90, W * 0.24, H * 0.045, 0, 0, 6.283);
+      ctx.fillStyle = 'rgba(0,0,0,' + (0.22 - bob / H * 0.7).toFixed(3) + ')'; ctx.fill();
+      function pt(x, r, a){
+        var y = Math.cos(a) * r, z = Math.sin(a) * r;
+        var y1 = y * cs - z * sn, z1 = y * sn + z * cs;      /* spin around pen axis */
+        var y2 = y1 * Math.cos(wob) - z1 * Math.sin(wob);    /* gentle wobble */
+        var z2 = y1 * Math.sin(wob) + z1 * Math.cos(wob);
+        var px = x * cz - y2 * sz, py = x * sz + y2 * cz;    /* diagonal pose */
+        var f = 3.4 / (3.4 + z2);                             /* perspective */
+        return [cx + px * scale * f, cy + py * scale * f, z2];
+      }
+      var faces = [];
+      SEG.forEach(function(sg){
+        for(var i = 0; i < SIDES; i++){
+          var a0 = i / SIDES * 6.283 + 0.52, a1 = (i + 1) / SIDES * 6.283 + 0.52;
+          var quad = [pt(sg[0], sg[2], a0), pt(sg[1], sg[3], a0),
+                      pt(sg[1], sg[3], a1), pt(sg[0], sg[2], a1)];
+          var midA = (a0 + a1) / 2 + spin;
+          var light = 0.55 + 0.65 * Math.max(0, Math.cos(midA - 2.2));
+          faces.push({q: quad, z: (quad[0][2] + quad[2][2]) / 2, c: shade(sg[4], light)});
+        }
+      });
+      faces.sort(function(a, b){ return b.z - a.z; });
+      faces.forEach(function(fc){
+        ctx.beginPath();
+        fc.q.forEach(function(p, i){ i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); });
+        ctx.closePath(); ctx.fillStyle = fc.c; ctx.fill();
+        ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 1; ctx.stroke();
+      });
+      /* gold pocket clip on the cap */
+      var clip = [pt(0.66, 0.20, 0.52), pt(1.24, 0.20, 0.52), pt(1.24, 0.20, 0.95), pt(0.66, 0.20, 0.95)];
+      if(clip[0][2] < 0.05){
+        ctx.beginPath();
+        clip.forEach(function(p, i){ i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); });
+        ctx.closePath(); ctx.fillStyle = '#ffd970'; ctx.fill();
+      }
+    }
+    if(reduceMotion){ draw(900); return; }  /* one static 3D frame */
+    var penVisible = true, last = 0;
+    new IntersectionObserver(function(es){
+      es.forEach(function(e){ penVisible = e.isIntersecting; });
+    },{threshold:.02}).observe(cv);
+    (function loop(now){
+      requestAnimationFrame(loop);
+      if(!penVisible || now - last < 33) return;  /* ~30fps, pauses off-screen */
+      last = now; draw(now);
+    })(performance.now());
+  })();
+</script>
+</body>
+</html>
