@@ -1210,6 +1210,13 @@
             </div>
           </div>
 
+          <!-- v1.0.14: optional DOB for owner birthday gifts (private) -->
+          <div class="mb-3">
+            <label class="block text-[11px] font-bold text-slate-600 mb-0.5">🎂 Date of birth <span class="font-semibold text-slate-400">(optional — for birthday gifts)</span></label>
+            <input id="profile-dob-input" type="date" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-blue-300 text-xs font-bold text-slate-800" />
+            <p class="text-[10px] font-bold text-slate-500 mt-1">🔒 Only the owner sees this, to send you a birthday gift. You can leave it blank.</p>
+          </div>
+
           <!-- Own Class & Section + Custom Bench Motto Selector -->
           <div class="grid grid-cols-2 gap-2 mb-2">
             <div>
@@ -2251,6 +2258,27 @@
          1. STORAGE & AUTO-SAVE STATE
          ========================================================================= */
       const STORAGE_KEY = "pen_clash_ultimate_v4";
+      // v1.0.14 optional DOB (additive profile.dob "YYYY-MM-DD" or ""):
+      // only for owner birthday gifts; never shown to other players.
+      function validDob(v) {
+        if (typeof v !== "string") return "";
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v.trim());
+        if (!m) return "";
+        const y = +m[1], mo = +m[2], d = +m[3];
+        if (y < 1950 || y > new Date().getFullYear()) return "";
+        const dt = new Date(Date.UTC(y, mo - 1, d));
+        if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return "";
+        return v.trim();
+      }
+      function formatDob(v) {
+        const dob = validDob(v);
+        if (!dob) return "";
+        const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+        return `${dob.slice(8, 10)} ${months[+dob.slice(5, 7) - 1]} ${dob.slice(0, 4)}`;
+      }
+      function escapeHtmlText(v) {
+        return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      }
       const DEFAULT_SETTINGS = {
         rounds: 3,
         shotClock: 25,
@@ -2300,7 +2328,7 @@
         benchSkins: { owned: ["classic"], equipped: "classic" },
         attendance: { lastDate: "", streak: 0, totalDays: 0 },
         homework: { week: "", ids: [], progress: {}, done: {} },
-        profile: { type: "school", detail: "", institution: "", idPhoto: "", idPhotoSetCount: 0, idPhotoSource: "" }, // v1.0.13 ID photo (additive)
+        profile: { type: "school", detail: "", institution: "", idPhoto: "", idPhotoSetCount: 0, idPhotoSource: "", dob: "" }, // v1.0.13 ID photo + v1.0.14 optional DOB (additive)
         playerIdNumber: "",
         pass35: false,
         trophyPenOwned: false,
@@ -2449,6 +2477,7 @@
                 PlayerData.profile.idPhotoSetCount = Math.max(0, Math.floor(parsed.profile.idPhotoSetCount));
               if (parsed.profile.idPhotoSource === "upload" || parsed.profile.idPhotoSource === "google")
                 PlayerData.profile.idPhotoSource = parsed.profile.idPhotoSource;
+              PlayerData.profile.dob = validDob(parsed.profile.dob); // v1.0.14 optional DOB (invalid/absent -> "")
             }
             if (typeof parsed.playerIdNumber === "string") PlayerData.playerIdNumber = parsed.playerIdNumber;
             PlayerData.pass35 = !!parsed.pass35;
@@ -2845,11 +2874,13 @@
         const q = ((document.getElementById("owner-testers-search") || {}).value || "").trim().toLowerCase();
         const rows = (ownerTestersCache || []).filter(r => !q ||
           r.name.toLowerCase().includes(q) || padPlayerNo(r.playerNo || 0).includes(q) ||
-          (r.testerNo && ("t-" + padPlayerNo(r.testerNo)).includes(q)) || (r.email || "").toLowerCase().includes(q));
+          (r.testerNo && ("t-" + padPlayerNo(r.testerNo)).includes(q)) || (r.email || "").toLowerCase().includes(q) ||
+          (r.dob && (r.dob.includes(q) || formatDob(r.dob).toLowerCase().includes(q))));
         list.innerHTML = rows.length ? rows.map(r =>
           `<div class="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-white/80 border border-amber-200">
              <span class="font-chalk text-indigo-800">#${r.playerNo ? padPlayerNo(r.playerNo) : "----"}</span>
-             <span class="font-bold text-slate-800 truncate flex-1">${r.name}</span>
+             <span class="font-bold text-slate-800 truncate flex-1">${escapeHtmlText(r.name)}</span>
+             ${r.dob ? `<span class="text-[10px] font-bold bg-rose-100 text-rose-700 border border-rose-200 px-2 py-0.5 rounded-full shrink-0">🎂 ${formatDob(r.dob)}</span>` : ""}
              ${r.testerNo ? `<span class="text-[10px] font-bold bg-emerald-500 text-white px-2 py-0.5 rounded-full shrink-0">🧪 T-${padPlayerNo(r.testerNo)}</span>` : ""}
            </div>`).join("")
           : `<p class="text-[11px] font-bold text-slate-500">${ownerTestersCache ? "No players match." : "No list loaded yet."}</p>`;
@@ -2884,7 +2915,11 @@
               name: String(d.displayName || (d.progress && d.progress.name) || "Player").slice(0, 30),
               email: d.email || "",
               playerNo: typeof d.playerNo === "number" ? d.playerNo : null,
-              testerNo: typeof d.testerNo === "number" ? d.testerNo : null
+              testerNo: typeof d.testerNo === "number" ? d.testerNo : null,
+              // v1.0.14 optional DOB (owner-only list): cloud progress
+              // profile first, defensive fallbacks for other shapes.
+              dob: validDob((d.progress && d.progress.profile && d.progress.profile.dob) ||
+                            (d.profile && d.profile.dob) || d.dob)
             });
           });
           rows.sort((a, b) => (a.playerNo || 1e9) - (b.playerNo || 1e9));
@@ -2924,6 +2959,7 @@
         const benchSkinId = benchSkinSel && benchSkinSel.value ? benchSkinSel.value : null;
         const cardSel = document.getElementById("gift-card-select"); // v1.0.14
         const cardId = cardSel && cardSel.value ? cardSel.value : null;
+        const giftMessage = ((document.getElementById("gift-message-input") || {}).value || "").trim().slice(0, 200); // v1.0.14 custom message (optional)
         let mysteryBoxes = parseInt((document.getElementById("gift-boxes-input") || {}).value, 10);
         if (!isFinite(mysteryBoxes) || mysteryBoxes < 0) mysteryBoxes = 0;
         mysteryBoxes = Math.min(99, mysteryBoxes);
@@ -2948,6 +2984,7 @@
         if (benchSkinId) summaryParts.push(`🪑 Bench skin: ${benchSkinSel.options[benchSkinSel.selectedIndex].textContent}`);
         if (cardId) { const gc = BS_CARDS.find(x => x.id === cardId); summaryParts.push(`🃏 Card: ${gc ? gc.name : cardId}`); }
         if (mysteryBoxes > 0) summaryParts.push(`🎁 Mystery Box ×${mysteryBoxes}`);
+        if (giftMessage) summaryParts.push(`💌 Message: "${giftMessage}"`);
         const who = pno ? `Player No. ${pno}` : emailRaw;
         if (!window.confirm(`🎁 Send gift to ${who}?\n\n${summaryParts.join("\n")}`)) return;
         const btn = document.getElementById("gift-send-btn");
@@ -2966,6 +3003,7 @@
             benchSkinId,
             cardId, // v1.0.14 collection card gift (additive)
             mysteryBoxes,
+            message: giftMessage || null, // v1.0.14 custom message (additive; old clients ignore)
             fromOwner: true,
             claimed: false,
             ts: Date.now()
@@ -2980,6 +3018,7 @@
           if (benchSkinSel) benchSkinSel.value = "";
           if (cardSel) cardSel.value = "";
           const gbEl = document.getElementById("gift-boxes-input"); if (gbEl) gbEl.value = "0";
+          const gmEl = document.getElementById("gift-message-input"); if (gmEl) gmEl.value = "";
           ["shield", "heavy", "magnet", "double", "speed", "crit"].forEach(k => {
             const el = document.getElementById(`gift-eff-${k}`);
             if (el) el.value = "0";
@@ -3008,9 +3047,12 @@
         const vis = el => !!el && !el.classList.contains("hidden");
         return vis(lobby) && !vis(game) && !vis(login);
       }
-      function queueGiftPopup(lines) {
-        if (!lines || !lines.length) return;
-        giftPopupQueue.push(lines);
+      function queueGiftPopup(lines, messages) {
+        const safeLines = Array.isArray(lines) ? lines : [];
+        const safeMsgs = (Array.isArray(messages) ? messages : [])
+          .map(m => (typeof m === "string" ? m.trim().slice(0, 200) : "")).filter(Boolean);
+        if (!safeLines.length && !safeMsgs.length) return;
+        giftPopupQueue.push({ lines: safeLines, messages: safeMsgs });
         maybeShowGiftPopup();
       }
       function maybeShowGiftPopup() {
@@ -3028,7 +3070,9 @@
           }
           return;
         }
-        const lines = giftPopupQueue.shift();
+        const queued = giftPopupQueue.shift();
+        const lines = (queued && queued.lines) || [];
+        const giftMessages = (queued && queued.messages) || [];
         giftPopupShowing = true;
         let ov = document.getElementById("gift-owner-popup");
         if (!ov) {
@@ -3042,9 +3086,10 @@
             <div class="text-5xl mb-1">🎁</div>
             <h2 class="font-chalk text-3xl text-amber-300 drop-shadow mb-1">Gift from Owner!</h2>
             <p class="font-hand text-emerald-100/85 text-sm mb-3">👑 Founder Kichi sent you a surprise gift!</p>
-            <div class="rounded-2xl bg-black/30 border border-emerald-200/25 px-4 py-3 mb-4 text-left">
+            ${lines.length ? `<div class="rounded-2xl bg-black/30 border border-emerald-200/25 px-4 py-3 mb-4 text-left">
               ${lines.map(l => `<div class="font-chalk text-base text-emerald-50 py-0.5">${l}</div>`).join("")}
-            </div>
+            </div>` : ""}
+            ${giftMessages.map(m => `<div class="rounded-2xl bg-amber-300/15 border border-amber-300/50 px-4 py-3 mb-4 text-left"><div class="text-[11px] font-bold text-amber-300 mb-0.5">💌 Message from Owner</div><div class="font-hand text-base text-amber-50 whitespace-pre-wrap break-words">“${escapeHtmlText(m)}”</div></div>`).join("")}
             <button id="gift-owner-popup-ok" type="button" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-chalk text-lg shadow active:scale-[0.98] transition">🎉 Claim Gift — OK!</button>
           </div>`;
         ov.classList.remove("hidden");
@@ -3081,6 +3126,7 @@
           const effIcons = { shield: "🛡️", heavy: "🏋️", magnet: "🧲", double: "✌️", speed: "🚀", crit: "🎯" };
           const effNames = { shield: "Shield", heavy: "Heavy Pen", magnet: "Magnetic Pull", double: "Double Strike", speed: "Speed Boost", crit: "Critical Hit" };
           const popupLines = []; // v1.0.13: combined "Gift from Owner" popup lines
+          const popupMessages = []; // v1.0.14: owner custom messages (old gifts may lack the field)
           for (const g of byIdMap.values()) {
             const d = g.data;
             if (!Array.isArray(PlayerData.appliedGiftIds)) PlayerData.appliedGiftIds = [];
@@ -3134,6 +3180,8 @@
                 popupLines.push(`${effIcons[k]} ${effNames[k]} ×${n}`);
               }
             });
+            const giftMsg = (typeof d.message === "string" ? d.message.trim().slice(0, 200) : "");
+            if (giftMsg) { popupMessages.push(giftMsg); parts.push("💌 message"); }
             PlayerData.appliedGiftIds.push(g.id);
             persistProfile();
             updateCoinUI();
@@ -3147,7 +3195,7 @@
             showToast(`🎁 Founder Gift: ${parts.length ? parts.join(" · ") : "a surprise"}!`);
           }
           // v1.0.13: celebratory popup (combined if several gifts at once)
-          if (popupLines.length) queueGiftPopup(popupLines);
+          if (popupLines.length || popupMessages.length) queueGiftPopup(popupLines, popupMessages);
         } catch (e) { /* offline / rules — gifts are a bonus, never block the lobby */ }
       }
 
@@ -6378,6 +6426,7 @@ const LEGACY_PENS = [
             <label class="text-[11px] font-bold text-slate-600">Card (optional)<select id="gift-card-select" class="mt-0.5 w-full px-2 py-1.5 rounded-lg bg-white border border-blue-300 text-sm font-bold text-slate-900"></select></label>
             <label class="text-[11px] font-bold text-slate-600">Mystery Boxes<input id="gift-boxes-input" type="number" min="0" max="99" value="0" class="mt-0.5 w-full px-2 py-1.5 rounded-lg bg-white border border-blue-300 text-sm font-bold text-slate-900" /></label>
           </div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-3">💌 Message (optional)<textarea id="gift-message-input" maxlength="200" rows="2" placeholder="e.g. Happy Birthday! 🎂 Enjoy your gift!" class="mt-0.5 w-full px-2 py-1.5 rounded-lg bg-white border border-blue-300 text-sm font-bold text-slate-900 resize-none"></textarea><span class="font-semibold text-slate-400">Shown in the player's "Gift from Owner!" popup · max 200 characters</span></label>
           <button id="gift-send-btn" type="button" class="w-full px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-chalk text-base shadow">🎁 Send Gift</button>
           <div class="mt-4 pt-3 border-t-2 border-dashed border-amber-300">
             <div class="flex items-center justify-between gap-2 mb-1">
@@ -6524,6 +6573,8 @@ const LEGACY_PENS = [
         if (detailInp) detailInp.value = PlayerData.profile.detail || "";
         const instInp = document.getElementById("profile-institution-input");
         if (instInp) instInp.value = PlayerData.profile.institution || "";
+        const dobInp = document.getElementById("profile-dob-input"); // v1.0.14 optional DOB
+        if (dobInp) dobInp.value = validDob(PlayerData.profile.dob);
 
         const resumeBtn = document.getElementById("resume-match-btn");
         if (PlayerData.savedMatch && PlayerData.savedMatch.active) {
@@ -13223,6 +13274,15 @@ const LEGACY_PENS = [
       document.getElementById("profile-detail-input").addEventListener("change", e => {
         PlayerData.profile.detail = e.target.value.trim().slice(0, 24);
         persistProfile();
+      });
+      // v1.0.14: optional DOB — never forced; blank/invalid clears it.
+      // persistProfile() also schedules the cloud push, so the owner
+      // list can read it from the player's cloud progress.
+      document.getElementById("profile-dob-input").addEventListener("change", e => {
+        PlayerData.profile.dob = validDob(e.target.value);
+        e.target.value = PlayerData.profile.dob;
+        persistProfile();
+        showToast(PlayerData.profile.dob ? "🎂 Birthday saved — owner gift on your day!" : "🎂 Date of birth cleared.");
       });
       // v1.0.11 item 14: custom ID-card institution name = 1512 coins per
       // change. RVK default (blank / "RVK Schools" / "RVK University") is
